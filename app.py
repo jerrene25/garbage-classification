@@ -39,6 +39,25 @@ CLASSES = ["cardboard", "glass", "metal", "paper", "plastic", "trash"]
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+# ── Remote checkpoint URL for online deployment ──────────────────────────────
+MODEL_URL = "https://huggingface.co/spaces/Jerrenejsg/garbage-classification/resolve/main/results/best_model.pth"
+
+
+def ensure_checkpoint_exists():
+    """Download the model weights if running on cloud without local checkpoint."""
+    if not CHECKPOINT.exists():
+        CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
+        with st.spinner("Downloading trained model weights (~217 MB, first launch only)..."):
+            import urllib.request
+            opener = urllib.request.build_opener()
+            opener.addheaders = [("User-Agent", "Mozilla/5.0")]
+            urllib.request.install_opener(opener)
+            urllib.request.urlretrieve(MODEL_URL, CHECKPOINT)
+
+
+ensure_checkpoint_exists()
+
+
 # ── Cached model load ─────────────────────────────────────────────────────────
 @st.cache_resource
 def load_model_cached():
