@@ -82,7 +82,7 @@ with st.sidebar:
     info_cols[1].metric("Device",       str(DEVICE).upper())
 
     if CHECKPOINT.exists():
-        ckpt = torch.load(CHECKPOINT, map_location="cpu")
+        ckpt = torch.load(CHECKPOINT, map_location="cpu", weights_only=False)
         st.metric("Best Val Acc", f"{ckpt['val_acc']*100:.1f}%")
         st.metric("Trained Epochs", str(ckpt["epoch"]))
 

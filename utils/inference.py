@@ -29,7 +29,7 @@ BIN_INFO = {
 def load_model(checkpoint_path: str | Path, device: torch.device) -> torch.nn.Module:
     """Load the saved AlexNet checkpoint."""
     model = build_model(num_classes=len(CLASSES), pretrained=False).to(device)
-    ckpt  = torch.load(checkpoint_path, map_location=device)
+    ckpt  = torch.load(checkpoint_path, map_location=device, weights_only=False)
     model.load_state_dict(ckpt["model_state"])
     model.eval()
     return model
