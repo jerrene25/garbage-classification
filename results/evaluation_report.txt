@@ -1,0 +1,14 @@
+Test Accuracy: 82.10%
+
+              precision    recall  f1-score   support
+
+   cardboard      0.902     0.902     0.902        41
+       glass      0.829     0.667     0.739        51
+       metal      0.778     0.854     0.814        41
+       paper      0.841     0.883     0.862        60
+     plastic      0.808     0.857     0.832        49
+       trash      0.667     0.667     0.667        15
+
+    accuracy                          0.821       257
+   macro avg      0.804     0.805     0.803       257
+weighted avg      0.822     0.821     0.819       257

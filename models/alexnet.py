@@ -8,8 +8,9 @@ import torch.nn as nn
 import torchvision.models as models
 
 
-def build_model(num_classes: int = 6, dropout: float = 0.4) -> nn.Module:
-    model = models.alexnet(weights="IMAGENET1K_V1")
+def build_model(num_classes: int = 6, dropout: float = 0.4, pretrained: bool = True) -> nn.Module:
+    weights = "IMAGENET1K_V1" if pretrained else None
+    model = models.alexnet(weights=weights)
 
     # Unfreeze ALL layers — fine-tune everything
     for param in model.parameters():

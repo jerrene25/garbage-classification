@@ -3,6 +3,6 @@ __pycache__/
 *.pyc
 *.pth
 data/
-results/
 *.zip
 .env
+results/*.pth
